@@ -1,0 +1,5 @@
+*.vcd
+*.cf
+*.o
+work-obj*.cf
+build/
