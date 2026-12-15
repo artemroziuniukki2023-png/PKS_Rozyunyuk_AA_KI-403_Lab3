@@ -1,0 +1,28 @@
+### Мутація: master передає біти у зворотному порядку (LSB першим)
+@90430ns:(report error): MON: address/RW 0x00, expected 0x84
+@90430ns:(report error): MON: address ACK bit = '1'
+@102950ns:(report error): T1: ack_err on write 0xA5
+@104950ns:(report error): T1: slave register = 0x00, expected 0xA5
+@184990ns:(report error): MON: data byte 0x40, expected 0xA5
+
+### Мутація: slave ніколи не підтверджує адресу
+@90430ns:(report error): MON: address ACK bit = '1'
+@102950ns:(report error): T1: ack_err on write 0xA5
+@104950ns:(report error): T1: slave register = 0x00, expected 0xA5
+@184990ns:(report error): MON: data byte 0x42, expected 0xA5
+@207510ns:(report error): T2: ack_err on read
+
+### Мутація: частота SCL удвічі більша за очікувану
+@10350ns:(assertion error): MON: SCL period = 4960000000 fs (expected 10 us)
+@107890ns:(assertion error): MON: SCL period = 4960000000 fs (expected 10 us)
+@203430ns:(assertion error): MON: SCL period = 4960000000 fs (expected 10 us)
+@300970ns:(assertion error): MON: SCL period = 4960000000 fs (expected 10 us)
+@396510ns:(assertion error): MON: SCL period = 4960000000 fs (expected 10 us)
+
+### Мутація: slave ігнорує запис (регістр не оновлюється)
+@194950ns:(report error): T1: slave register = 0x00, expected 0xA5
+@374990ns:(report error): MON: data byte 0x00, expected 0xA5
+@387510ns:(report error): T2: read 0x00, expected 0xA5
+@969190ns:(report error): T1: slave register = 0x00, expected 0xFF
+@1149230ns:(report error): MON: data byte 0x00, expected 0xFF
+

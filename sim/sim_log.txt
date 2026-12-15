@@ -1,0 +1,17 @@
+i2c_tb.vhd:196:5:@400ns:(report note): === Test 1/2: master writes and reads slave (0x42) ===
+i2c_tb.vhd:203:12:@194950ns:(report note): T1 OK: write 0xA5 -> slave register 0xA5
+i2c_tb.vhd:208:12:@387510ns:(report note): T2 OK: read back 0xA5
+i2c_tb.vhd:203:12:@582070ns:(report note): T1 OK: write 0x00 -> slave register 0x00
+i2c_tb.vhd:208:12:@774630ns:(report note): T2 OK: read back 0x00
+i2c_tb.vhd:203:12:@969190ns:(report note): T1 OK: write 0xFF -> slave register 0xFF
+i2c_tb.vhd:208:12:@1161750ns:(report note): T2 OK: read back 0xFF
+i2c_tb.vhd:203:12:@1356310ns:(report note): T1 OK: write 0x3C -> slave register 0x3C
+i2c_tb.vhd:208:12:@1548870ns:(report note): T2 OK: read back 0x3C
+i2c_tb.vhd:211:5:@1548870ns:(report note): === Test 3: wrong address 0x13 - NACK expected ===
+i2c_tb.vhd:214:10:@1651430ns:(report note): T3 OK: ack_err = 1 (NACK for unknown address)
+i2c_tb.vhd:217:10:@1653430ns:(report note): T3 OK: slave register unchanged (0x3C)
+i2c_tb.vhd:219:5:@1653430ns:(report note): === Test 4: external bit-banged master -> slave ===
+i2c_tb.vhd:227:10:@1855930ns:(report note): T4 OK: slave answered ACK to address and data
+i2c_tb.vhd:229:10:@1855930ns:(report note): T4 OK: slave register = 0x5A
+i2c_tb.vhd:237:10:@2058430ns:(report note): T4 OK: external master read 0x5A
+i2c_tb.vhd:242:7:@2078430ns:(report note): TEST PASSED: all checks OK (transactions verified by monitor: 9)
